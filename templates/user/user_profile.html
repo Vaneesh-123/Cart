@@ -1,0 +1,43 @@
+{% extends "base_user.html" %}
+{% block title %}My Profile — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="profile-layout">
+        <div class="profile-sidebar">
+            <div class="profile-avatar-placeholder">{{ user.name[0]|upper }}</div>
+            <h3>{{ user.name }}</h3>
+            <p>{{ user.email }}</p>
+            <p style="margin-top:4px;font-size:13px;">{{ user.phone or 'No phone added' }}</p>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+                <a href="/user/my-orders" class="btn btn-outline btn-sm">📦 My Orders</a>
+                <a href="/user/products" class="btn btn-outline btn-sm">🛒 Shop Now</a>
+                <a href="/user-logout" class="btn btn-danger btn-sm">Logout</a>
+            </div>
+        </div>
+        <div class="profile-form-box">
+            <h3 style="margin-bottom:20px;">Edit Profile</h3>
+            <form method="POST" action="/user/profile">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" value="{{ user.name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile</label>
+                        <input type="tel" name="phone" value="{{ user.phone or '' }}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ user.email }}" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password (leave blank to keep current)</label>
+                    <input type="password" name="password" placeholder="New password...">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

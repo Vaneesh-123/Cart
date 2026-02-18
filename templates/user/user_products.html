@@ -1,0 +1,59 @@
+{% extends "base_user.html" %}
+{% block title %}Products — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="/user-dashboard">Home</a><span class="sep">›</span>
+        <span>All Products</span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+        <form method="GET" action="/user/products" style="display:flex;gap:10px;flex-wrap:wrap;width:100%;align-items:center;">
+            <input type="text" name="search" placeholder="🔍 Search products..." value="{{ request.args.get('search','') }}" style="flex:1;min-width:180px;">
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.category }}" {{ 'selected' if request.args.get('category') == cat.category }}>{{ cat.category }}</option>
+                {% endfor %}
+            </select>
+            <select name="sort">
+                <option value="">Sort By</option>
+                <option value="low" {{ 'selected' if request.args.get('sort') == 'low' }}>Price: Low to High</option>
+                <option value="high" {{ 'selected' if request.args.get('sort') == 'high' }}>Price: High to Low</option>
+                <option value="name" {{ 'selected' if request.args.get('sort') == 'name' }}>Name A-Z</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a href="/user/products" class="btn btn-outline">Clear</a>
+        </form>
+    </div>
+
+    <p style="font-size:13px;color:#666;margin-bottom:12px;">Showing {{ products|length }} product{{ 's' if products|length != 1 }}</p>
+
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img class="product-card-img" src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+            <div class="product-card-body">
+                <p class="category">{{ product.category }}</p>
+                <h4>{{ product.name }}</h4>
+                <p class="price price-inr">{{ product.price }}</p>
+            </div>
+            <div class="product-card-footer">
+                <a href="/user/product/{{ product.product_id }}" class="btn btn-outline" style="font-size:12px;">Details</a>
+                <a href="/user/add-to-cart/{{ product.product_id }}" class="btn btn-secondary" style="font-size:12px;">🛒 Add</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No products found</h3>
+        <p>Try a different search or browse all categories.</p>
+        <a href="/user/products" class="btn btn-primary">Browse All</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base_user.html" %}
+{% block title %}My Orders — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="/user-dashboard">Home</a><span class="sep">›</span>
+        <span>My Orders</span>
+    </div>
+    <h2 style="margin-bottom:16px;">📦 My Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-card-info">
+                <h4>Order #{{ order.order_id }}</h4>
+                <p class="meta">
+                    <span>₹{{ order.amount }}</span> &nbsp;·&nbsp;
+                    <span class="badge badge-success">{{ order.payment_status }}</span> &nbsp;·&nbsp;
+                    <span>{{ order.created_at }}</span>
+                </p>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <a href="/user/order-success/{{ order.order_id }}" class="btn btn-outline btn-sm">View Details</a>
+                <a href="/user/download-invoice/{{ order.order_id }}" class="btn btn-primary btn-sm">📄 Invoice</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="empty-state" style="background:white;padding:60px;border-radius:8px;">
+        <div class="empty-icon">📦</div>
+        <h3>No orders yet</h3>
+        <p>When you place an order, it will appear here.</p>
+        <a href="/user/products" class="btn btn-primary">Start Shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

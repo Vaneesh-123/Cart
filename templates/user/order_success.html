@@ -1,0 +1,45 @@
+{% extends "base_user.html" %}
+{% block title %}Order Confirmed — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="order-success-box">
+        <div class="success-icon">✅</div>
+        <h2>Order Confirmed!</h2>
+        <p style="color:#666;margin-bottom:20px;">Thank you for shopping with <strong>SmartCart</strong>. Your order has been placed successfully.</p>
+
+        <div class="order-details-grid">
+            <div class="order-detail-item"><label>Order ID</label><p>#{{ order.order_id }}</p></div>
+            <div class="order-detail-item"><label>Payment ID</label><p>{{ order.razorpay_payment_id }}</p></div>
+            <div class="order-detail-item"><label>Amount Paid</label><p>₹{{ order.amount }}</p></div>
+            <div class="order-detail-item"><label>Order Date</label><p>{{ order.created_at }}</p></div>
+            {% if order.delivery_address %}
+            <div class="order-detail-item" style="grid-column:span 2;">
+                <label>Delivery Address</label>
+                <p>{{ order.delivery_address }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <h3 style="margin:20px 0 12px;text-align:left;">📦 Items Ordered</h3>
+        <table class="data-table" style="text-align:left;">
+            <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td>{{ it.quantity }}</td>
+                <td>₹{{ it.price }}</td>
+                <td>₹{{ "%.2f"|format(it.price * it.quantity) }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+            <a href="/user/products" class="btn btn-primary">Continue Shopping</a>
+            <a href="/user/my-orders" class="btn btn-outline">My Orders</a>
+            <a href="/user/download-invoice/{{ order.order_id }}" class="btn btn-secondary">📄 Download Invoice</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base_user.html" %}
+{% block title %}Checkout — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="/user/cart">Cart</a><span class="sep">›</span>
+        <span>Checkout</span>
+    </div>
+
+    <form id="checkout-form">
+    <div class="checkout-layout">
+        <div class="delivery-form-box">
+            <h3><span>1</span> Delivery Address</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="delivery_name" value="{{ user.name }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="delivery_phone" value="{{ user.phone or '' }}" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Address (House No, Street, Area) *</label>
+                <textarea id="delivery_address" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="delivery_city" required>
+                </div>
+                <div class="form-group">
+                    <label>State *</label>
+                    <input type="text" id="delivery_state" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Pincode *</label>
+                <input type="text" id="delivery_pincode" maxlength="6" required>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            {% for pid, item in cart.items() %}
+            <div class="summary-row">
+                <span>{{ item.name }} × {{ item.quantity }}</span>
+                <span>₹{{ "%.2f"|format(item.price * item.quantity) }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-row"><span>Delivery</span><span style="color:#388e3c;">FREE</span></div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹{{ "%.2f"|format(amount) }}</span>
+            </div>
+            <button type="button" id="rzp-button" class="btn btn-secondary btn-full" style="margin-top:16px;font-size:16px;">
+                💳 Pay ₹{{ "%.2f"|format(amount) }}
+            </button>
+        </div>
+    </div>
+    </form>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('rzp-button').onclick = function(e) {
+    e.preventDefault();
+
+    // Validate fields
+    var name = document.getElementById('delivery_name').value;
+    var phone = document.getElementById('delivery_phone').value;
+    var address = document.getElementById('delivery_address').value;
+    var city = document.getElementById('delivery_city').value;
+    var state = document.getElementById('delivery_state').value;
+    var pincode = document.getElementById('delivery_pincode').value;
+
+    if (!name || !phone || !address || !city || !state || !pincode) {
+        alert('Please fill all delivery address fields!');
+        return;
+    }
+
+    var options = {
+        "key": "{{ key_id }}",
+        "amount": "{{ amount * 100 | int }}",
+        "currency": "INR",
+        "name": "SmartCart",
+        "description": "Order Payment",
+        "order_id": "{{ order_id }}",
+        "handler": function(response) {
+            var form = document.createElement("form");
+            form.method = "POST";
+            form.action = "/verify-payment";
+
+            var fields = {
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                delivery_name: name,
+                delivery_phone: phone,
+                delivery_address: address,
+                delivery_city: city,
+                delivery_state: state,
+                delivery_pincode: pincode
+            };
+
+            for (var key in fields) {
+                var input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = fields[key];
+                form.appendChild(input);
+            }
+            document.body.appendChild(form);
+            form.submit();
+        },
+        "prefill": {
+            "name": "{{ user.name }}",
+            "email": "{{ user.email }}",
+            "contact": "{{ user.phone or '' }}"
+        },
+        "theme": { "color": "#2874f0" }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+};
+</script>
+{% endblock %}

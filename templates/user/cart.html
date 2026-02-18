@@ -1,0 +1,63 @@
+{% extends "base_user.html" %}
+{% block title %}Your Cart — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="/user-dashboard">Home</a><span class="sep">›</span>
+        <span>Shopping Cart</span>
+    </div>
+
+    {% if not cart %}
+    <div class="empty-state" style="background:white;border-radius:8px;padding:60px;">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty!</h3>
+        <p>Add items to it now.</p>
+        <a href="/user/products" class="btn btn-primary">Shop Now</a>
+    </div>
+    {% else %}
+    <div class="cart-layout">
+        <div>
+            <div class="cart-items-box">
+                <div style="padding:16px;border-bottom:1px solid #eee;font-size:16px;font-weight:600;">
+                    🛒 Cart ({{ cart|length }} item{{ 's' if cart|length != 1 }})
+                </div>
+                {% for pid, item in cart.items() %}
+                <div class="cart-item">
+                    <img class="cart-item-img" src="/static/uploads/product_images/{{ item.image }}" alt="{{ item.name }}">
+                    <div class="cart-item-info">
+                        <h4>{{ item.name }}</h4>
+                        <p class="price">₹{{ item.price }}</p>
+                        <div class="cart-qty">
+                            <a href="/user/cart/decrease/{{ pid }}">−</a>
+                            <span>{{ item.quantity }}</span>
+                            <a href="/user/cart/increase/{{ pid }}">+</a>
+                            <a href="/user/cart/remove/{{ pid }}" style="margin-left:10px;color:#d32f2f;font-size:13px;">Remove</a>
+                        </div>
+                        <p style="font-size:13px;color:#388e3c;">Subtotal: ₹{{ "%.2f"|format(item.price * item.quantity) }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h3>Price Details</h3>
+            {% for pid, item in cart.items() %}
+            <div class="summary-row">
+                <span>{{ item.name }} × {{ item.quantity }}</span>
+                <span>₹{{ "%.2f"|format(item.price * item.quantity) }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-row"><span>Delivery</span><span style="color:#388e3c;">FREE</span></div>
+            <div class="summary-row total">
+                <span>Total Amount</span>
+                <span>₹{{ "%.2f"|format(grand_total) }}</span>
+            </div>
+            <p class="savings">You are saving ₹0 on this order!</p>
+            <a href="/user/pay" class="btn btn-secondary btn-full" style="margin-top:16px;display:block;text-align:center;font-size:16px;">Place Order</a>
+            <a href="/user/products" class="btn btn-outline btn-full" style="margin-top:10px;display:block;text-align:center;">Continue Shopping</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

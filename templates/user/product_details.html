@@ -1,0 +1,53 @@
+{% extends "base_user.html" %}
+{% block title %}{{ product.name }} — SmartCart{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="/user-dashboard">Home</a><span class="sep">›</span>
+        <a href="/user/products">Products</a><span class="sep">›</span>
+        <span>{{ product.name }}</span>
+    </div>
+
+    <div class="product-detail-box">
+        <div>
+            <img class="product-detail-img" src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-detail-info">
+            <span class="badge badge-warning">{{ product.category }}</span>
+            <h2>{{ product.name }}</h2>
+            <div class="price-big">₹{{ product.price }}</div>
+            <p class="desc">{{ product.description }}</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a href="/user/add-to-cart/{{ product.product_id }}" class="btn btn-secondary" style="font-size:15px;padding:12px 24px;">🛒 Add to Cart</a>
+                <a href="/user/products" class="btn btn-outline">← Continue Shopping</a>
+            </div>
+            <div style="margin-top:20px;padding:16px;background:#f9f9f9;border-radius:6px;">
+                <p style="font-size:13px;color:#388e3c;">✅ In Stock ({{ product.stock or 100 }} units)</p>
+                <p style="font-size:13px;color:#666;margin-top:6px;">🚚 Free delivery on orders above ₹499</p>
+                <p style="font-size:13px;color:#666;margin-top:6px;">↩️ 10-day return policy</p>
+            </div>
+        </div>
+    </div>
+
+    {% if related %}
+    <div style="margin-top:24px;">
+        <h3 style="margin-bottom:14px;">Similar Products</h3>
+        <div class="product-grid">
+            {% for p in related %}
+            <div class="product-card">
+                <img class="product-card-img" src="/static/uploads/product_images/{{ p.image }}" alt="{{ p.name }}">
+                <div class="product-card-body">
+                    <h4>{{ p.name }}</h4>
+                    <p class="price price-inr">{{ p.price }}</p>
+                </div>
+                <div class="product-card-footer">
+                    <a href="/user/product/{{ p.product_id }}" class="btn btn-outline" style="font-size:12px;">View</a>
+                    <a href="/user/add-to-cart/{{ p.product_id }}" class="btn btn-secondary" style="font-size:12px;">Add</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

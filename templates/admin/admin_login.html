@@ -1,0 +1,21 @@
+{% extends "base_admin_auth.html" %}
+{% block auth_title %}Admin Login{% endblock %}
+{% block auth_heading %}Welcome Back{% endblock %}
+{% block auth_sub %}Sign in to your Admin Panel{% endblock %}
+{% block auth_form %}
+<form method="POST" action="/admin-login">
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="admin@example.com" required>
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+    <a href="/admin-forgot-password" class="forgot-link">Forgot Password?</a>
+    <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">Sign In</button>
+</form>
+<div class="auth-footer">
+    Don't have an account? <a href="/admin-signup">Register here</a>
+</div>
+{% endblock %}

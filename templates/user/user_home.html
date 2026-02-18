@@ -1,0 +1,36 @@
+{% extends "base_user.html" %}
+{% block title %}Home — SmartCart{% endblock %}
+{% block content %}
+
+<!-- Hero Banner -->
+<div style="background:linear-gradient(135deg,#2874f0,#1a5dc0);color:white;padding:40px 20px;text-align:center;">
+    <h1 style="font-size:32px;margin-bottom:10px;">Welcome back, {{ user_name }}! 👋</h1>
+    <p style="font-size:16px;opacity:0.9;margin-bottom:20px;">Discover amazing deals on millions of products</p>
+    <a href="/user/products" class="btn btn-secondary" style="font-size:16px;padding:12px 32px;">Shop Now →</a>
+</div>
+
+<!-- Quick Links -->
+<div class="page-wrapper">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:20px 0;">
+        <a href="/user/products?category=Electronics" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            📱<br>Electronics
+        </a>
+        <a href="/user/products?category=Fashion" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            👗<br>Fashion
+        </a>
+        <a href="/user/products?category=Home" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            🏠<br>Home & Kitchen
+        </a>
+        <a href="/user/products?category=Books" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            📚<br>Books
+        </a>
+        <a href="/user/products?category=Sports" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            ⚽<br>Sports
+        </a>
+        <a href="/user/products" style="background:white;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#333;font-size:14px;font-weight:500;">
+            🛒<br>All Products
+        </a>
+    </div>
+</div>
+
+{% endblock %}

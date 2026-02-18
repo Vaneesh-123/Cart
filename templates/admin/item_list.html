@@ -1,0 +1,67 @@
+{% extends "base_admin.html" %}
+{% block page_title %}Products{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <form method="GET" action="/admin/item-list" style="display:flex;gap:8px;">
+            <input type="text" name="search" placeholder="Search products..." value="{{ request.args.get('search','') }}" style="padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:14px;">
+            <select name="category" style="padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:14px;">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.category }}" {{ 'selected' if request.args.get('category') == cat.category }}>{{ cat.category }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+    <a href="/admin/add-item" class="btn btn-secondary">➕ Add Product</a>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <h3>📦 All Products ({{ products|length }})</h3>
+    </div>
+    {% if products %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.product_id }}</td>
+            <td><img class="product-thumb" src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}"></td>
+            <td><strong>{{ product.name }}</strong></td>
+            <td><span class="badge badge-warning">{{ product.category }}</span></td>
+            <td>₹{{ product.price }}</td>
+            <td>{{ product.stock or 'N/A' }}</td>
+            <td>
+                <div class="action-btns">
+                    <a href="/admin/view-item/{{ product.product_id }}" class="btn btn-sm btn-outline">👁 View</a>
+                    <a href="/admin/update-item/{{ product.product_id }}" class="btn btn-sm btn-primary">✏️ Edit</a>
+                    <a href="/admin/delete-item/{{ product.product_id }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this product?')">🗑 Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No products found</h3>
+        <p>Try a different search or add a new product.</p>
+        <a href="/admin/add-item" class="btn btn-secondary">Add Product</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

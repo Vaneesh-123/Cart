@@ -1,0 +1,45 @@
+{% extends "base_admin.html" %}
+{% block page_title %}Order Details{% endblock %}
+{% block content %}
+<div style="background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:24px;max-width:800px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+        <div>
+            <h4 style="color:#666;font-size:12px;text-transform:uppercase;margin-bottom:8px;">Customer Info</h4>
+            <p><strong>Name:</strong> {{ order.user_name }}</p>
+            <p><strong>Email:</strong> {{ order.user_email }}</p>
+            <p><strong>Phone:</strong> {{ order.user_phone or 'N/A' }}</p>
+        </div>
+        <div>
+            <h4 style="color:#666;font-size:12px;text-transform:uppercase;margin-bottom:8px;">Order Info</h4>
+            <p><strong>Order #:</strong> {{ order.order_id }}</p>
+            <p><strong>Date:</strong> {{ order.created_at }}</p>
+            <p><strong>Status:</strong> <span class="badge badge-success">{{ order.payment_status }}</span></p>
+            <p><strong>Amount:</strong> ₹{{ order.amount }}</p>
+        </div>
+    </div>
+    {% if order.delivery_address %}
+    <div style="background:#f9f9f9;padding:12px;border-radius:6px;margin-bottom:20px;">
+        <strong>📍 Delivery Address:</strong><br>
+        <span style="font-size:14px;">{{ order.delivery_address }}</span>
+    </div>
+    {% endif %}
+    <h4 style="margin-bottom:12px;">Order Items</h4>
+    <table class="data-table">
+        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+        <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>₹{{ "%.2f"|format(item.price * item.quantity) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><td colspan="3" style="text-align:right;font-weight:700;">Grand Total</td><td style="font-weight:700;font-size:16px;">₹{{ order.amount }}</td></tr>
+        </tfoot>
+    </table>
+    <div style="margin-top:20px;"><a href="/admin/orders" class="btn btn-outline">← Back to Orders</a></div>
+</div>
+{% endblock %}

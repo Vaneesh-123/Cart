@@ -1,0 +1,17 @@
+{% extends "base_admin_auth.html" %}
+{% block auth_title %}Verify OTP{% endblock %}
+{% block auth_heading %}Verify Your Email{% endblock %}
+{% block auth_sub %}Enter the OTP sent to your email{% endblock %}
+{% block auth_form %}
+<form method="POST" action="/verify-otp">
+    <div class="form-group">
+        <label>Enter OTP</label>
+        <input type="text" name="otp" placeholder="6-digit OTP" maxlength="6" required style="letter-spacing:6px;font-size:20px;text-align:center;">
+    </div>
+    <div class="form-group">
+        <label>Create Password</label>
+        <input type="password" name="password" placeholder="Choose a strong password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Verify & Register</button>
+</form>
+{% endblock %}

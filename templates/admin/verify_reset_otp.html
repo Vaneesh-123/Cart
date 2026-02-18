@@ -1,0 +1,21 @@
+{% extends "base_admin_auth.html" %}
+{% block auth_title %}Reset Password{% endblock %}
+{% block auth_heading %}Set New Password{% endblock %}
+{% block auth_sub %}Enter OTP and your new password{% endblock %}
+{% block auth_form %}
+<form method="POST" action="/verify-reset-otp">
+    <div class="form-group">
+        <label>OTP</label>
+        <input type="text" name="otp" placeholder="6-digit OTP" maxlength="6" required style="letter-spacing:6px;font-size:20px;text-align:center;">
+    </div>
+    <div class="form-group">
+        <label>New Password</label>
+        <input type="password" name="new_password" placeholder="New password" required>
+    </div>
+    <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Reset Password</button>
+</form>
+{% endblock %}

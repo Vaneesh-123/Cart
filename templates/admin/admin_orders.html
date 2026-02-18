@@ -1,0 +1,31 @@
+{% extends "base_admin.html" %}
+{% block page_title %}All Orders{% endblock %}
+{% block content %}
+<div class="table-card">
+    <div class="table-header">
+        <h3>🧾 All Orders ({{ orders|length }})</h3>
+    </div>
+    {% if orders %}
+    <table class="data-table">
+        <thead>
+            <tr><th>#</th><th>Customer</th><th>Email</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.order_id }}</td>
+            <td>{{ order.user_name }}</td>
+            <td>{{ order.user_email }}</td>
+            <td>₹{{ order.amount }}</td>
+            <td><span class="badge badge-success">{{ order.payment_status }}</span></td>
+            <td>{{ order.created_at | strftime('%d %b %Y') }}</td>
+            <td><a href="/admin/order-details/{{ order.order_id }}" class="btn btn-sm btn-outline">View</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">🧾</div><h3>No orders yet.</h3></div>
+    {% endif %}
+</div>
+{% endblock %}

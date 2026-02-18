@@ -1,0 +1,60 @@
+{% extends "base_admin.html" %}
+{% block title %}Dashboard — SmartCart Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">📦</div>
+        <div class="stat-info"><h3>{{ total_products }}</h3><p>Total Products</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">👥</div>
+        <div class="stat-info"><h3>{{ total_users }}</h3><p>Registered Users</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">🧾</div>
+        <div class="stat-info"><h3>{{ total_orders }}</h3><p>Total Orders</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">💰</div>
+        <div class="stat-info"><h3>₹{{ "%.0f"|format(revenue) }}</h3><p>Total Revenue</p></div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <h3>🕒 Recent Orders</h3>
+        <a href="/admin/orders" class="btn btn-sm btn-outline">View All</a>
+    </div>
+    {% if recent_orders %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in recent_orders %}
+        <tr>
+            <td>#{{ order.order_id }}</td>
+            <td>{{ order.user_name }}</td>
+            <td>₹{{ order.amount }}</td>
+            <td><span class="badge badge-success">{{ order.payment_status }}</span></td>
+            <td>{{ order.created_at | strftime('%d %b %Y') }}</td>
+            <td><a href="/admin/order-details/{{ order.order_id }}" class="btn btn-sm btn-outline">View</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>No orders yet.</p></div>
+    {% endif %}
+</div>
+
+{% endblock %}

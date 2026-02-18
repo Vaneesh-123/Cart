@@ -1,0 +1,20 @@
+{% extends "base_admin_auth.html" %}
+{% block auth_title %}Admin Signup{% endblock %}
+{% block auth_heading %}Create Admin Account{% endblock %}
+{% block auth_sub %}Register as a SmartCart Administrator{% endblock %}
+{% block auth_form %}
+<form method="POST" action="/admin-signup">
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="John Doe" required>
+    </div>
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="admin@example.com" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Send OTP</button>
+</form>
+<div class="auth-footer">
+    Already have an account? <a href="/admin-login">Login</a>
+</div>
+{% endblock %}

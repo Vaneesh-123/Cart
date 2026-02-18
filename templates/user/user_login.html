@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — SmartCart</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div style="font-size:32px;font-weight:700;">🛒 SmartCart</div>
+            <h2 style="margin-top:20px;">Get access to your Orders, Wishlist and more</h2>
+            <img src="https://via.placeholder.com/150/2874f0/ffffff?text=Shop+Now" style="width:150px;margin-top:24px;border-radius:8px;">
+        </div>
+        <div class="auth-right">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }}">{{ message }}</div>
+              {% endfor %}
+            {% endwith %}
+            <h3>Login</h3>
+            <form method="POST" action="/user-login">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <a href="/user-forgot-password" class="forgot-link">Forgot Password?</a>
+                <div style="font-size:12px;color:#888;margin-bottom:14px;">By continuing, you agree to SmartCart's Terms of Use and Privacy Policy.</div>
+                <button type="submit" class="btn btn-secondary btn-full">Login</button>
+            </form>
+            <div class="auth-footer">
+                New to SmartCart? <a href="/user-register">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

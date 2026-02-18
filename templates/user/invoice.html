@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Invoice #{{ order.order_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; margin: 0; padding: 0; }
+        .invoice-box { padding: 30px; max-width: 800px; margin: auto; }
+        .invoice-header { display: flex; justify-content: space-between; margin-bottom: 30px; border-bottom: 3px solid #2874f0; padding-bottom: 20px; }
+        .invoice-logo { font-size: 26px; font-weight: 700; color: #2874f0; }
+        .invoice-logo small { display: block; font-size: 13px; color: #666; font-weight: 400; }
+        .invoice-meta { text-align: right; font-size: 13px; }
+        .invoice-meta h3 { color: #2874f0; margin: 0 0 6px; font-size: 20px; }
+        .section-title { background: #2874f0; color: white; padding: 6px 14px; font-size: 13px; font-weight: 600; border-radius: 4px; margin: 20px 0 10px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-box { padding: 12px; background: #f9f9f9; border-radius: 4px; }
+        .info-box h4 { font-size: 12px; text-transform: uppercase; color: #888; margin: 0 0 8px; }
+        .info-box p { font-size: 14px; margin: 3px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-size: 13px; border: 1px solid #ddd; }
+        td { padding: 10px 12px; font-size: 13px; border: 1px solid #ddd; }
+        .total-row td { font-weight: 700; font-size: 16px; background: #e8f0fe; color: #2874f0; }
+        .footer { margin-top: 30px; text-align: center; font-size: 12px; color: #888; border-top: 1px solid #eee; padding-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="invoice-box">
+
+    <!-- Header -->
+    <div class="invoice-header">
+        <div class="invoice-logo">
+            🛒 SmartCart
+            <small>Your Trusted Online Store</small>
+        </div>
+        <div class="invoice-meta">
+            <h3>INVOICE</h3>
+            <p><strong>Invoice #:</strong> INV-{{ order.order_id }}</p>
+            <p><strong>Date:</strong> {{ order.created_at }}</p>
+            <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
+            <p><strong>Status:</strong> <span style="color:green;">{{ order.payment_status|upper }}</span></p>
+        </div>
+    </div>
+
+    <!-- Customer & Delivery Info -->
+    <div class="info-grid">
+        <div class="info-box">
+            <h4>Bill To (Customer)</h4>
+            <p><strong>{{ order.user_name }}</strong></p>
+            <p>📧 {{ order.user_email }}</p>
+            {% if order.user_phone %}
+            <p>📞 {{ order.user_phone }}</p>
+            {% endif %}
+        </div>
+        <div class="info-box">
+            <h4>Delivery Address</h4>
+            {% if order.delivery_address %}
+            <p>📍 {{ order.delivery_address }}</p>
+            {% else %}
+            <p>Not provided</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="section-title">Order Items</div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for it in items %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ it.product_name }}</td>
+            <td>{{ it.quantity }}</td>
+            <td>₹{{ "%.2f"|format(it.price) }}</td>
+            <td>₹{{ "%.2f"|format(it.price * it.quantity) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align:right;border:1px solid #ddd;padding:8px 12px;">Delivery Charges</td>
+                <td colspan="2" style="border:1px solid #ddd;padding:8px 12px;color:green;font-weight:600;">FREE</td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="3" style="text-align:right;">Grand Total</td>
+                <td colspan="2">₹{{ "%.2f"|format(order.amount) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="footer">
+        <p>Thank you for shopping with SmartCart! 💙</p>
+        <p>For support: support@smartcart.in | www.smartcart.in</p>
+        <p style="margin-top:6px;font-style:italic;">This is a computer-generated invoice and does not require a signature.</p>
+    </div>
+
+</div>
+</body>
+</html>

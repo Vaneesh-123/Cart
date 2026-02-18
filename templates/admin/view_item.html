@@ -1,0 +1,22 @@
+{% extends "base_admin.html" %}
+{% block page_title %}Product Details{% endblock %}
+{% block content %}
+<div style="background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);padding:24px;max-width:700px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div>
+            <img src="/static/uploads/product_images/{{ product.image }}" style="width:100%;border:1px solid #eee;border-radius:4px;padding:10px;">
+        </div>
+        <div>
+            <h2>{{ product.name }}</h2>
+            <p style="margin:10px 0;color:#666;font-size:14px;">{{ product.category }}</p>
+            <p style="font-size:28px;font-weight:700;margin:14px 0;">₹{{ product.price }}</p>
+            <p style="font-size:14px;color:#555;line-height:1.7;">{{ product.description }}</p>
+            <p style="margin-top:12px;font-size:13px;">Stock: <strong>{{ product.stock or 'N/A' }}</strong></p>
+            <div style="margin-top:20px;display:flex;gap:10px;">
+                <a href="/admin/update-item/{{ product.product_id }}" class="btn btn-primary">✏️ Edit</a>
+                <a href="/admin/item-list" class="btn btn-outline">← Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
